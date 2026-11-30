@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13213a"/><stop offset="1" stop-color="#060b16"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#f5cf7a"/><stop offset="1" stop-color="#d9962a"/></linearGradient>
+    <linearGradient id="cy" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5dd8ff" stop-opacity=".2"/><stop offset="1" stop-color="#5dd8ff"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="#f5cf7a" stroke-opacity=".35" stroke-width="2"/>
+  <!-- golden spiral built from quarter arcs (Fibonacci squares 34/21/13/8/5) -->
+  <path d="M20 92 A55 55 0 0 1 75 37 A34 34 0 0 1 109 71 A21 21 0 0 1 88 92 A13 13 0 0 1 75 79 A8 8 0 0 1 83 71 A5 5 0 0 1 88 76"
+        fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="20" cy="92" r="7" fill="#5dd8ff" fill-opacity=".55"/>
+  <circle cx="104" cy="28" r="5" fill="#5dd8ff"/>
+</svg>

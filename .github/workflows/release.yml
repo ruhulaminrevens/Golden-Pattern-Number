@@ -1,0 +1,54 @@
+name: Publish versioned release
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gpn-release
+  cancel-in-progress: false
+jobs:
+  validation:
+    uses: ./.github/workflows/validate.yml
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: validation
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./manifest.json').version")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          notes="docs/releases/$tag.md"
+          test -f "$notes"
+          # Never move or overwrite an existing tag or release.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; no changes."
+            exit 0
+          fi
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>/tmp/tag-error; then
+            echo "Tag $tag exists without a release; review manually."
+            exit 1
+          elif ! grep -q 'HTTP 404' /tmp/tag-error; then
+            cat /tmp/tag-error
+            exit 1
+          fi
+          npm run package
+          gh release create "$tag" "dist/golden-pattern-number-$tag.zip" --target "$GITHUB_SHA" --title "Golden Pattern Number $tag" --notes-file "$notes"
+          gh release view "$tag" --json tagName,url,isDraft,isPrerelease

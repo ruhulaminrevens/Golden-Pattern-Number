@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Pattern · Intelligence Studio</title>
+  <link rel="icon" href="../../assets/icons/icon-32.png">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside id="sidebar" aria-label="Sections">
+    <div class="side-brand">
+      <img src="../../assets/icons/icon-48.png" alt="" width="36" height="36">
+      <div><strong>GOLDEN PATTERN</strong><small id="sideVersion">v2.0.0 · Intelligence Studio</small></div>
+    </div>
+    <nav>
+      <a href="#overview"><span>◈</span> Overview</a>
+      <a href="#numbers"><span>▤</span> Number intelligence</a>
+      <a href="#analyzer"><span>⌕</span> Quick analyzer</a>
+      <a href="#targets"><span>✦</span> Pattern Studio</a>
+      <a href="#shortlist"><span>★</span> Shortlist</a>
+      <a href="#backup"><span>⇅</span> Backup &amp; restore</a>
+      <a href="#directory"><span>⌂</span> Operator directory</a>
+      <a href="#about"><span>ⓘ</span> Guide &amp; privacy</a>
+    </nav>
+    <div class="side-foot">
+      <button id="themeBtn" class="ghost" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg> Theme: <span id="themeName">dark</span></button>
+      <p>Historical observations are not current inventory.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="hero">
+      <button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <span class="eyebrow">SIM Intelligence · Bangladesh</span>
+      <h1>Golden Pattern <span class="grad">Intelligence Studio</span></h1>
+      <p>All operators · persistent local archive · mathematical pattern ranking. Nothing leaves this browser.</p>
+      <div class="search-cmd">
+        <input id="globalSearch" type="search" placeholder="Jump to any number or digits in the archive…  ( / )" aria-label="Search archive" autocomplete="off" inputmode="numeric">
+      </div>
+    </header>
+
+    <section id="welcome" class="welcome" hidden>
+      <div>
+        <span class="eyebrow">Welcome · স্বাগতম</span>
+        <h2>Three steps to your golden number</h2>
+        <ol>
+          <li><b>Open an official shop</b> from the Operator directory and show its number list. The live panel appears automatically.</li>
+          <li><b>Let the archive grow.</b> Every visible batch is saved locally (up to 50,000) and ranked here.</li>
+          <li><b>Hunt with Pattern Studio.</b> Generate candidates for your brand, copy the shop-ready query and search manually.</li>
+        </ol>
+      </div>
+      <button id="dismissWelcome" class="primary" type="button">Got it</button>
+    </section>
+
+    <section id="overview">
+      <div class="section-head">
+        <div><span class="eyebrow">Live archive</span><h2>Overview</h2></div>
+        <div class="actions"><button id="refresh" type="button">↻ Refresh</button><a class="btn" href="#backup">Manage data</a></div>
+      </div>
+      <div id="stats" class="stats" aria-live="polite"></div>
+      <div class="insight-grid">
+        <div class="subpanel"><h3>Tier distribution</h3><div id="tierChart" class="hbars"></div></div>
+        <div class="subpanel"><h3>Observations · last 14 days</h3><div id="activityChart" class="spark"></div><p class="hint" id="activityHint"></p></div>
+        <div class="subpanel"><h3>Top pattern signals</h3><div id="tagChart" class="hbars"></div></div>
+        <div class="subpanel"><h3>By operator</h3><div id="shopChart" class="hbars"></div></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+    </section>
+
+    <section id="numbers">
+      <div class="section-head"><div><span class="eyebrow">Archive</span><h2>Ranked numbers</h2></div><button id="export" type="button">Export filtered CSV</button></div>
+      <div class="filters">
+        <label>Operator<select id="shop"><option value="">All operators</option></select></label>
+        <label>Match<select id="match"><option value="all">All observed</option><option value="exact">Exact template / brand</option><option value="golden">Golden patterns</option></select></label>
+        <label>Tier<select id="tierFilter"><option value="">Any tier</option></select></label>
+        <label>Contains<input id="query" placeholder="digits" inputmode="numeric" autocomplete="off"></label>
+        <label>Seen<select id="since"><option value="0">Any time</option><option value="1">Last 24 h</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+        <label>Rows<select id="top"><option>10</option><option>50</option><option selected>100</option><option>250</option></select></label>
+        <label>Sort<select id="sort"><option value="rank">Pattern score</option><option value="recent">Last seen</option><option value="first">First seen</option><option value="number">Number</option></select></label>
+      </div>
+      <p id="count" class="hint"></p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Number</th><th>Tier</th><th>Operator</th><th>Pattern signals</th><th>Last seen</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="pager"><button id="aPrev" type="button">‹ Previous</button><span id="aPage" class="mono">0 / 0</span><button id="aNext" type="button">Next ›</button></div>
+    </section>
+
+    <section id="analyzer">
+      <div class="section-head"><div><span class="eyebrow">Paste · context menu</span><h2>Quick analyzer</h2></div></div>
+      <p class="hint">Paste any text — a seller's post, a spreadsheet column, a chat message. Every Bangladeshi mobile number is extracted (Bangla digits and +880 included) and ranked. Tip: select text on any page, right-click → <b>Analyze numbers with Golden Pattern</b>.</p>
+      <textarea id="anInput" rows="4" placeholder="Paste text containing numbers…"></textarea>
+      <div class="actions"><button id="anRun" class="primary" type="button">Analyze</button><label class="inline"><input id="anGolden" type="checkbox"> Golden / exact only</label><button id="anExport" type="button" disabled>Export CSV</button><span id="anSummary" class="hint"></span></div>
+      <div class="tablewrap short"><table>
+        <thead><tr><th>Number</th><th>Tier</th><th>Operator</th><th>Pattern signals</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="anRows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="targets">
+      <div class="section-head"><div><span class="eyebrow">Discovery workspace</span><h2>Targeted Pattern Studio</h2></div></div>
+      <p class="hint">Generate mathematically valid candidates, cross-check them against your archive and prepare an operator-ready query. Runs in a background worker so the page stays responsive.</p>
+      <div class="studio-grid">
+        <div class="subpanel">
+          <h3>01 · Configure candidates</h3>
+          <label>Brand<input id="brand" value="NABIAD" maxlength="50" autocomplete="off"></label>
+          <div id="brandCode" class="metric"></div>
+          <label>Series<select id="prefix"><option value="active">All active series (013–019)</option></select></label>
+          <div class="field-grid">
+            <label>Fixed middle (optional)<input id="middle" maxlength="2" placeholder="25" inputmode="numeric"></label>
+            <label>Required ending (optional)<input id="suffix" maxlength="8" placeholder="2423" inputmode="numeric"></label>
+          </div>
+          <label>Allowed digits after prefix (optional)<input id="digits" maxlength="10" placeholder="234567" inputmode="numeric"></label>
+          <h3>02 · Mathematical templates</h3>
+          <div class="actions"><button id="allPatterns" type="button">Select all</button><button id="noPatterns" type="button">Clear</button></div>
+          <div id="patterns" class="pattern-grid"></div>
+          <label>Custom templates (one per line)<textarea id="custom" rows="2" placeholder="AA ABC ABC"></textarea></label>
+          <p class="hint">Eight positions after prefix; distinct letters represent distinct digits. Fixed literals may equal a letter.</p>
+          <button id="generate" class="primary" type="button">Generate &amp; rank</button>
+        </div>
+        <div class="subpanel">
+          <h3>03 · Brand quick targets</h3>
+          <div id="targetList" class="target-list"></div>
+          <p class="hint">Suggested suffixes only, not confirmed stock.</p>
+          <h3>04 · Shop-ready query</h3>
+          <label>Operator<select id="targetShop"></select></label>
+          <label>Full candidate<input id="targetNumber" maxlength="11" placeholder="Select a candidate or enter 11 digits" inputmode="numeric"></label>
+          <div id="queryResult" class="metric"></div>
+          <div class="actions"><button id="copyQuery" type="button">Copy search value</button><a id="openShop" class="btn" target="_blank" rel="noopener noreferrer">Open official shop ↗</a></div>
+          <p class="hint">Paste into the official search field and submit manually. GP/Teletalk: compare visible number lists. No hidden API or automated booking.</p>
+        </div>
+      </div>
+      <div class="result-heading">
+        <div><h3>Ranked candidate results</h3><p id="generatedSummary" class="hint">Select templates and generate.</p></div>
+        <div class="actions"><label class="inline"><input id="observedOnly" type="checkbox"> Seen in archive only</label><button id="candidateExport" type="button">Export candidates</button></div>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Candidate</th><th>Tier</th><th>Pattern / score</th><th>Evidence</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="generated"></tbody>
+      </table></div>
+      <div class="pager"><button id="gPrev" type="button">‹ Previous</button><span id="gPage" class="mono">0 / 0</span><button id="gNext" type="button">Next ›</button></div>
+    </section>
+
+    <section id="shortlist">
+      <div class="section-head"><div><span class="eyebrow">Your picks</span><h2>Shortlist</h2></div>
+        <div class="actions"><button id="slCsv" type="button">Export CSV</button><button id="slJson" type="button">Export JSON</button></div></div>
+      <p class="hint">Shared with the popup. Starred numbers stay on top. Seller quotes are your own notes, not prices from the operator.</p>
+      <div class="tablewrap short"><table>
+        <thead><tr><th>Number</th><th>Tier</th><th>Signals</th><th>Seller quote (BDT)</th><th>Note</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="slRows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="backup">
+      <div class="section-head"><div><span class="eyebrow">Local data control</span><h2>Backup &amp; restore</h2></div></div>
+      <p class="hint">Export your private JSON archive. Import merges duplicates by shop + number and preserves earliest/latest timestamps. Keep backups private.</p>
+      <div class="actions">
+        <button id="backupDownload" class="primary" type="button">Download JSON backup</button>
+        <button id="restoreBtn" type="button">Import &amp; merge JSON</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+        <button id="clear" class="danger" type="button">Clear archive</button>
+      </div>
+      <p class="hint">Shortlist is separate (export it above). No automatic upload anywhere.</p>
+    </section>
+
+    <section id="directory">
+      <div class="section-head"><div><span class="eyebrow">Official sources</span><h2>Operator directory</h2></div></div>
+      <div id="shopLinks" class="directory"></div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div><span class="eyebrow">Reference</span><h2>Guide &amp; privacy</h2></div></div>
+      <div class="about-grid">
+        <div class="subpanel">
+          <h3>How scoring works</h3>
+          <p class="hint">Scores are additive pattern points, not probabilities or prices. Tiers: <span class="tier tier-legend">Legend</span> 100+ · <span class="tier tier-diamond">Diamond</span> 65+ · <span class="tier tier-gold">Gold</span> 40+ · <span class="tier tier-silver">Silver</span> 20+ · <span class="tier tier-standard">Standard</span>.</p>
+          <div id="scoreTable" class="score-table"></div>
+        </div>
+        <div class="subpanel">
+          <h3>Keyboard</h3>
+          <ul class="keys">
+            <li><kbd>/</kbd> Focus archive search</li>
+            <li><kbd>Esc</kbd> Close detail drawer / menu</li>
+            <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> Open this dashboard (browser shortcut)</li>
+          </ul>
+          <h3>Privacy</h3>
+          <p class="hint">Permissions: activeTab, scripting, storage, contextMenus and narrow content-script matches for official SIM shop number pages. No remote code, analytics, accounts or uploads. Archive, shortlist and preferences live only in this browser profile.</p>
+          <h3>Limits</h3>
+          <p class="hint">Reads top-level visible text only. Never books, pays, submits search forms or calls hidden APIs. Always confirm availability and price with the operator or seller.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot" id="footer">Golden Pattern Number · Local-first · Historical observations are not live stock.</footer>
+  </main>
+
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="dNumber" hidden>
+    <button id="dClose" class="ghost close" type="button" aria-label="Close details">✕</button>
+    <span class="eyebrow" id="dOperator"></span>
+    <h2 id="dNumber" class="mono"></h2>
+    <div id="dTier"></div>
+    <div class="d-score"><b id="dScore"></b><span>pattern points</span></div>
+    <h3>Score breakdown</h3>
+    <div id="dPoints" class="hbars"></div>
+    <h3>Digit profile (after prefix)</h3>
+    <div id="dDigits" class="digits"></div>
+    <p id="dDigitHint" class="hint"></p>
+    <h3>Evidence</h3>
+    <div id="dEvidence" class="hint"></div>
+    <h3>Shop query</h3>
+    <div id="dQuery" class="metric"></div>
+    <div class="actions" id="dActions"></div>
+  </aside>
+
+  <script src="../core/engine.js"></script>
+  <script src="../core/target-core.js"></script>
+  <script src="../core/studio-core.js"></script>
+  <script src="../core/shop-adapters.js"></script>
+  <script src="../core/history-db.js"></script>
+  <script src="../core/ui-kit.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Pattern Number</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../../assets/icons/icon-48.png" alt="" width="34" height="34">
+      <div>
+        <span class="eyebrow">SIM Intelligence · Bangladesh</span>
+        <h1>Golden Pattern Number <span class="ver" id="version">v2.0.0</span></h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="theme" class="ghost" title="Switch theme (system / dark / light)" aria-label="Switch theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+      <button id="dashboard" class="primary" title="Open the Intelligence Studio dashboard (Alt+Shift+G)">Dashboard ↗</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-view="find" class="active" aria-selected="true">Find &amp; scan</button>
+    <button role="tab" data-view="generate" aria-selected="false">Generate</button>
+    <button role="tab" data-view="saved" aria-selected="false">Shortlist <span id="savedCount" class="pill">0</span></button>
+    <button role="tab" data-view="shops" aria-selected="false">SIM shops</button>
+  </nav>
+
+  <main>
+    <section id="controls" class="card">
+      <label class="switch" title="Show the live panel on supported SIM shop pages"><input id="liveEnabled" type="checkbox" checked> Live panel</label>
+      <details id="prefsBox">
+        <summary><strong>Search preferences</strong> <span class="muted" id="prefsSummary"></span></summary>
+        <div class="pref-body">
+          <div class="label">Series / prefixes</div>
+          <div id="prefixes" class="chips"></div>
+          <p class="hint">011 legacy/inactive and 012 reserved/unconfirmed are off by default. Mobile number portability means a prefix is not proof of the current operator.</p>
+          <div class="fields">
+            <label>Brand / phoneword <input id="brand" value="NABIAD" maxlength="30" autocomplete="off"><span class="hint" id="brandCode"></span></label>
+            <label>Contains digits <input id="contains" maxlength="11" placeholder="e.g. 622" inputmode="numeric" autocomplete="off"></label>
+          </div>
+          <div class="label">Templates <button id="allT" class="btn-sm ghost" type="button">All</button> <button id="noneT" class="btn-sm ghost" type="button">None</button></div>
+          <div id="templates" class="chips mono"></div>
+          <label>Extra templates (one per line, 8 positions after prefix)
+            <textarea id="custom" rows="2" placeholder="AABB CCDD"></textarea>
+          </label>
+          <p class="hint">Distinct letters = distinct digits; fixed digits may equal letters. Max 30 templates.</p>
+          <label class="inline"><input id="exact" type="checkbox" checked> Page/paste scans keep only template or brand matches</label>
+        </div>
+      </details>
+    </section>
+
+    <section id="find" class="view card">
+      <h2>Find matching SIM numbers</h2>
+      <p class="hint">Supported shops show the live panel automatically. For any other public SIM sale page, scan the current tab (selection first, else visible text) or paste a list.</p>
+      <div class="row-actions">
+        <button id="scan" class="primary">Scan current tab</button>
+        <button id="paste">Analyze pasted list</button>
+      </div>
+      <textarea id="input" rows="3" placeholder="Paste numbers here: 01712-423423, +8801944423423, ০১৩…"></textarea>
+    </section>
+
+    <section id="generate" class="view card" hidden>
+      <h2>Generate mathematical candidates</h2>
+      <p class="hint">Enumerates every number fitting the selected templates for the selected series. Generated numbers are <strong>not</strong> verified stock.</p>
+      <div class="row-actions">
+        <button id="generateBtn" class="primary">Generate candidates</button>
+        <span class="hint" id="genEstimate"></span>
+      </div>
+    </section>
+
+    <section id="saved" class="view card" hidden>
+      <h2>Saved shortlist</h2>
+      <p class="hint">Stored only in this browser. Record the seller's quote and a note; always verify with the seller.</p>
+      <div class="row-actions">
+        <button id="exportJson">Export JSON</button>
+        <button id="importJson">Import JSON</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <button id="clearSaved" class="danger">Clear shortlist</button>
+      </div>
+    </section>
+
+    <section id="shops" class="view card" hidden>
+      <h2>Official SIM portals</h2>
+      <p class="hint">Open a shop and display its number list. The live panel appears on supported routes; Teletalk needs manual delivery selection and Continue first.</p>
+      <div id="shopLinks" class="shop-grid"></div>
+    </section>
+
+    <section id="results" class="card">
+      <div class="results-head">
+        <div>
+          <h2 id="count">Ready</h2>
+          <p id="status" class="hint" role="status" aria-live="polite">Choose an action.</p>
+        </div>
+        <div class="row-actions">
+          <input id="filter" type="search" placeholder="Filter…" aria-label="Filter results" autocomplete="off">
+          <select id="sort" aria-label="Sort results">
+            <option value="score">Top score</option>
+            <option value="number">Number</option>
+            <option value="tier">Tier</option>
+          </select>
+          <button id="export">CSV</button>
+        </div>
+      </div>
+      <div id="tierBar" class="tier-bar" aria-label="Tier distribution"></div>
+      <div id="rows" class="rows"></div>
+      <div class="pager">
+        <button id="prev" aria-label="Previous page">‹ Prev</button>
+        <span id="page" class="mono">0 / 0</span>
+        <button id="next" aria-label="Next page">Next ›</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Local-first · No booking, no hidden APIs · Patterns are not stock or price claims.</footer>
+
+  <script src="../core/engine.js"></script>
+  <script src="../core/studio-core.js"></script>
+  <script src="../core/shop-adapters.js"></script>
+  <script src="../core/ui-kit.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

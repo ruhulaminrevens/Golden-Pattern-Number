@@ -1,16 +1,38 @@
 {
   "manifest_version": 3,
   "name": "Golden Pattern Number",
-  "version": "1.3.0",
-  "description": "Local mathematical SIM pattern finder and generator for Bangladesh.",
+  "short_name": "Golden Pattern",
+  "version": "2.0.0",
+  "description": "Find, rank and track golden Bangladesh SIM numbers locally: 14 templates, brand phonewords, live shop panel and Intelligence Studio.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
   "permissions": [
     "activeTab",
     "scripting",
-    "storage"
+    "storage",
+    "contextMenus"
   ],
   "action": {
     "default_title": "Golden Pattern Number",
-    "default_popup": "popup.html"
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    }
+  },
+  "commands": {
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Open the Golden Pattern Intelligence Studio"
+    }
   },
   "content_scripts": [
     {
@@ -35,16 +57,19 @@
         "https://sim.teletalk.com.bd/order-now/*"
       ],
       "js": [
-        "engine.js",
-        "live-core.js",
-        "shop-adapters.js",
-        "target-core.js",
-        "live.js"
+        "src/core/engine.js",
+        "src/core/live-core.js",
+        "src/core/shop-adapters.js",
+        "src/core/target-core.js",
+        "src/content/live-panel.js"
       ],
       "run_at": "document_idle"
     }
   ],
   "background": {
-    "service_worker": "worker.js"
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'"
   }
 }

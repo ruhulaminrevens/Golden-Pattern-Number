@@ -1,0 +1,137 @@
+/* Golden Pattern Number — shared design tokens (dark default, light theme, system preference). */
+:root {
+  color-scheme: dark;
+  --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, ui-monospace, monospace;
+
+  --bg: #070c18;
+  --bg-grid: rgba(120, 160, 255, .045);
+  --surface: #0d1626;
+  --panel: rgba(18, 30, 51, .82);
+  --panel-solid: #121e33;
+  --raised: #1a2a44;
+  --line: #263a57;
+  --line-strong: #3a5478;
+  --text: #eef4ff;
+  --muted: #9fb2cb;
+  --faint: #6f84a1;
+
+  --gold: #f5cf7a;
+  --gold-strong: #ffdf8e;
+  --on-gold: #1a1406;
+  --cyan: #5dd8ff;
+  --emerald: #3ee6a3;
+  --violet: #a78bfa;
+  --danger: #ff8f86;
+  --warn: #ffbf5e;
+
+  --tier-legend: #ff9ad5;
+  --tier-diamond: #7fe3ff;
+  --tier-gold: #f5cf7a;
+  --tier-silver: #c4d0df;
+  --tier-standard: #7d8ea6;
+
+  --glow: 0 0 0 1px rgba(245, 207, 122, .18), 0 10px 40px rgba(0, 0, 0, .45);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --bg-grid: rgba(24, 49, 83, .05);
+  --surface: #ffffff;
+  --panel: rgba(255, 255, 255, .9);
+  --panel-solid: #ffffff;
+  --raised: #eef3fa;
+  --line: #d6e0ec;
+  --line-strong: #b7c6d9;
+  --text: #13233b;
+  --muted: #4a5d77;
+  --faint: #6b7d95;
+  --gold: #9a6400;
+  --gold-strong: #7d5100;
+  --on-gold: #ffffff;
+  --cyan: #0769a8;
+  --emerald: #0b7a50;
+  --violet: #6236c9;
+  --danger: #b42318;
+  --warn: #a15c00;
+  --tier-legend: #b0207a;
+  --tier-diamond: #0369a1;
+  --tier-gold: #9a6400;
+  --tier-silver: #52627a;
+  --tier-standard: #6b7d95;
+  --glow: 0 0 0 1px rgba(154, 100, 0, .14), 0 10px 30px rgba(19, 35, 59, .08);
+  --shadow: 0 6px 20px rgba(19, 35, 59, .08);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --bg: #f3f6fb; --bg-grid: rgba(24, 49, 83, .05); --surface: #ffffff; --panel: rgba(255, 255, 255, .9);
+    --panel-solid: #ffffff; --raised: #eef3fa; --line: #d6e0ec; --line-strong: #b7c6d9; --text: #13233b;
+    --muted: #4a5d77; --faint: #6b7d95; --gold: #9a6400; --gold-strong: #7d5100; --on-gold: #ffffff;
+    --cyan: #0769a8; --emerald: #0b7a50; --violet: #6236c9; --danger: #b42318; --warn: #a15c00;
+    --tier-legend: #b0207a; --tier-diamond: #0369a1; --tier-gold: #9a6400; --tier-silver: #52627a; --tier-standard: #6b7d95;
+    --glow: 0 0 0 1px rgba(154, 100, 0, .14), 0 10px 30px rgba(19, 35, 59, .08); --shadow: 0 6px 20px rgba(19, 35, 59, .08);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font: 13px/1.5 var(--font); color: var(--text); background-color: var(--bg);
+  background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+[hidden] { display: none !important; }
+a { color: var(--gold); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.btn, button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--raised);
+  padding: 7px 11px; cursor: pointer; text-decoration: none; color: var(--text);
+  transition: border-color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease);
+}
+.btn:hover, button:hover { border-color: var(--gold); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: default; transform: none; }
+.primary { background: linear-gradient(135deg, var(--gold-strong), var(--gold)); color: var(--on-gold); border-color: transparent; font-weight: 700; }
+.primary:hover { filter: brightness(1.05); border-color: transparent; }
+.ghost { background: transparent; }
+.danger { color: var(--danger); }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; width: 100%;
+}
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; }
+input[type=checkbox], input[type=radio] { accent-color: var(--gold); }
+:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.tier { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  letter-spacing: .04em; border: 1px solid currentColor; line-height: 1.6; white-space: nowrap; }
+.tier::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tier-legend { color: var(--tier-legend); } .tier-diamond { color: var(--tier-diamond); } .tier-gold { color: var(--tier-gold); }
+.tier-silver { color: var(--tier-silver); } .tier-standard { color: var(--tier-standard); }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--surface); cursor: pointer; white-space: nowrap; }
+.chip:has(input:checked) { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--surface)); }
+
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+  background: var(--panel-solid); border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; box-shadow: var(--shadow);
+  transition: opacity .2s var(--ease), transform .2s var(--ease); z-index: 100; font-size: 12px; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
