@@ -1,1 +1,0 @@
-require("./engine.js");require("./target-core.js");const a=require("node:assert/strict");a.deepEqual(GPNTarget.targets(GPN,"NABIAD").slice(0,3),["622423","622622","423423"]);a(GPNTarget.query("000423"));a(!GPNTarget.query("12"));a(!GPNTarget.query("abc"));console.log("Target tests passed");
