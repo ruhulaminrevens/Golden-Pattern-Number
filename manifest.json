@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Golden Pattern Number",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Local mathematical SIM pattern finder and generator for Bangladesh.",
   "permissions": [
     "activeTab",

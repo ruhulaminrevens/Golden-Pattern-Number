@@ -87,3 +87,9 @@ https://online.thedailystar.net/business/news/btrc-introduce-separate-sim-series
 - Targeted search suggests brand suffixes and pattern examples, with one-click copy. Paste into operator search field and submit manually; no automatic search form submission or hidden API. GP/Teletalk remain refresh-based.
 - Configurable per-run refresh limit 1/3/5/10 and 20–120 second delay, opt-in sound for newly detected exact/brand matches. No scheduled task or booking. Session history remains capped at 500; dashboard is the persistent archive.
 - Tests: node tests.js, node live-tests.js, node shop-tests.js, node target-tests.js. Actual IndexedDB/browser/operator integration requires smoke testing.
+
+## v1.3.0 — Intelligence Studio
+
+- Dashboard with sticky sidebar, responsive drawer, Pattern Studio and paginated archive. All 14 templates, custom templates, series, fixed middle, suffix and allowed digits. Historical matches ranked first, then mathematical score (sequential triple bonus). Generated numbers are not verified inventory.
+- Operator-aware copy-ready queries, manual submission, official links. CSV exports for archive and candidates. Local JSON backup and validated merge restore; preserves timestamps, deduplicates shop+number and caps at 50,000. No GitHub data upload.
+- Update in place (same folder and extension ID), do not remove extension. Run `node studio-tests.js` plus prior tests. Chrome, IndexedDB and operator runtime smoke tests remain pending.
