@@ -8,7 +8,7 @@
  */
 "use strict";
 (() => {
-  const VERSION = "2.0.0";
+  const VERSION = "2.0.1";
 
   /** 14 written templates (13 structural types). Positions are the 8 digits after the 3-digit prefix. */
   const patterns = [

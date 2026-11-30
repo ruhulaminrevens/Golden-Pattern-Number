@@ -67,6 +67,58 @@
     return [...map.values()];
   }
 
+  /** RFC 4180-ish CSV parser (quotes, escaped quotes, CRLF, BOM). Returns an array of string arrays. */
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    const src = String(text ?? "").replace(/^\ufeff/, "");
+    for (let i = 0; i < src.length; i++) {
+      const c = src[i];
+      if (q) {
+        if (c === '"') { if (src[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && src[i + 1] === "\n") i++;
+        row.push(cell); cell = "";
+        if (row.some(v => v !== "")) rows.push(row);
+        row = [];
+      } else cell += c;
+    }
+    row.push(cell);
+    if (row.some(v => v !== "")) rows.push(row);
+    return rows;
+  }
+
+  const SHOP_NAMES = { grameenphone: "gp", gp: "gp", banglalink: "bl", bl: "bl", robi: "robi", "cirkle / airtel": "cirkle", cirkle: "cirkle", airtel: "cirkle", teletalk: "tt", tt: "tt" };
+
+  /**
+   * Convert an archive CSV export (v1.3.0 "gpn-observations.csv" or the v2 export) into validated
+   * archive records. Columns are found by header name, so extra columns are ignored. Invalid rows
+   * are skipped and counted instead of failing the whole file. Returns { records, skipped, total }.
+   */
+  function historyCsv(text) {
+    const rows = parseCsv(text);
+    if (!rows.length) throw new Error("CSV file is empty.");
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const col = name => head.indexOf(name);
+    const iN = col("number"), iShop = col("shop"), iFirst = col("first seen"), iLast = col("last seen"), iUrl = col("source");
+    if (iN < 0 || iShop < 0 || iLast < 0) throw new Error("Not a Golden Pattern archive CSV: needs Number, Shop and Last seen columns.");
+    if (rows.length - 1 > MAX_RECORDS) throw new Error("CSV exceeds 50,000 rows.");
+    const good = []; let skipped = 0;
+    for (const r of rows.slice(1)) {
+      const n = String(r[iN] || "").replace(/^'/, "").replace(/\D/g, "").replace(/^(?:880|88)(?=01)/, "");
+      const shopName = String(r[iShop] || "").trim().toLowerCase();
+      const shop = SHOP_NAMES[shopName] || (Object.hasOwn(prefixes, shopName) ? shopName : shopFor(n));
+      const lastSeen = Date.parse(r[iLast]);
+      const firstSeen = iFirst >= 0 && r[iFirst] ? Date.parse(r[iFirst]) : lastSeen;
+      const record = { n, shop, firstSeen, lastSeen, url: iUrl >= 0 ? r[iUrl] : "" };
+      try { backup({ schema: "gpn-history-v1", records: [record] }); good.push(record); }
+      catch { skipped++; }
+    }
+    return { records: good.length ? backup({ schema: "gpn-history-v1", records: good }) : [], skipped, total: rows.length - 1 };
+  }
+
   /** Validate a gpn-shortlist-v1 file. Returns clean shortlist rows (max 1000). */
   function shortlist(obj) {
     if (obj?.schema !== "gpn-shortlist-v1" || !Array.isArray(obj.items) || obj.items.length > 1000) throw new Error("Invalid shortlist file or more than 1,000 items.");
@@ -103,5 +155,5 @@
     return { byShop, byTier, topTags, daily, start };
   }
 
-  globalThis.GPNStudio = { prefixes, hosts, MAX_RECORDS, shopFor, rank, query, backup, shortlist, insights };
+  globalThis.GPNStudio = { prefixes, hosts, MAX_RECORDS, shopFor, rank, query, backup, historyCsv, parseCsv, shortlist, insights };
 })();

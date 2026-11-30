@@ -3,7 +3,7 @@
 // Usage: node scripts/e2e.mjs [screenshotDir]   (requires Playwright to be installed)
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { mkdtempSync, mkdirSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -74,6 +74,15 @@ try {
   await dash.waitForTimeout(300);
   if (shots) await dash.screenshot({ path: join(shots, "dashboard-drawer.png") });
   await dash.keyboard.press("Escape");
+  // CSV history import (v1.3.0 export format) merges without losing existing records.
+  dash.once("dialog", d => d.accept());
+  const csv = process.env.GPN_E2E_CSV ? readFileSync(process.env.GPN_E2E_CSV) : Buffer.from("\ufeff\"Number\",\"Shop\",\"Score\",\"Patterns\",\"First seen\",\"Last seen\",\"Source\"\r\n" +
+    "\"'01325446644\",\"Grameenphone\",\"55\",\"\",\"2026-11-30T08:04:35.841Z\",\"2026-11-30T08:39:30.966Z\",\"https://www.grameenphone.com/shop/devices/sim/buynow/382\"\r\n" +
+    "\"'01890325523\",\"Robi\",\"25\",\"\",\"2026-11-30T08:46:14.117Z\",\"2026-11-30T08:46:14.117Z\",\"https://www.robi.com.bd/en/sim-services\"\r\n");
+  await dash.setInputFiles("#restoreFile", { name: "gpn-history.csv", mimeType: "text/csv", buffer: csv });
+  await dash.waitForFunction(() => /Imported CSV/.test(document.getElementById("status").textContent), null, { timeout: 15000 });
+  const after = await dash.$eval("#stats .stat b", b => Number(b.textContent.replace(/\D/g, "")));
+  check(after > stored, "CSV history import merged into the archive (" + stored + " → " + after + "): " + await dash.$eval("#status", e => e.textContent));
   await dash.fill("#anInput", "Sale: 01912-345678, ০১৮৮৮৪২৩৪২৩ and +880 1555 121212 call now");
   await dash.click("#anRun");
   check((await dash.$$("#anRows tr")).length === 3, "quick analyzer extracts 3 numbers incl. Bangla digits");

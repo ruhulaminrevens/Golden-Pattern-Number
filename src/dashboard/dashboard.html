@@ -156,11 +156,11 @@
 
     <section id="backup">
       <div class="section-head"><div><span class="eyebrow">Local data control</span><h2>Backup &amp; restore</h2></div></div>
-      <p class="hint">Export your private JSON archive. Import merges duplicates by shop + number and preserves earliest/latest timestamps. Keep backups private.</p>
+      <p class="hint">Export your private JSON archive. Import accepts a JSON backup or an archive CSV export (from v1.3.0 or v2, "Export filtered CSV"). Import merges duplicates by shop + number, keeps the earliest first-seen and latest last-seen, and never deletes existing records. Keep backups private.</p>
       <div class="actions">
         <button id="backupDownload" class="primary" type="button">Download JSON backup</button>
-        <button id="restoreBtn" type="button">Import &amp; merge JSON</button>
-        <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+        <button id="restoreBtn" type="button">Import &amp; merge (JSON or CSV)</button>
+        <input id="restoreFile" type="file" accept=".json,.csv,application/json,text/csv" hidden>
         <button id="clear" class="danger" type="button">Clear archive</button>
       </div>
       <p class="hint">Shortlist is separate (export it above). No automatic upload anywhere.</p>

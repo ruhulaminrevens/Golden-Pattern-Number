@@ -2,6 +2,9 @@
 
 All notable changes. Versions follow `manifest.json`. Full notes live in [`docs/releases/`](docs/releases/).
 
+## v2.0.1 — CSV history import (2026-11-30)
+See [docs/releases/v2.0.1.md](docs/releases/v2.0.1.md). Dashboard import now merges archive CSV exports (v1.3.0 and v2 formats) as well as JSON backups, skipping invalid rows and never deleting existing records.
+
 ## v2.0.0 — Intelligence Platform (2026-11-30)
 See [docs/releases/v2.0.0.md](docs/releases/v2.0.0.md). Futuristic design system with themes, five new pattern signals and tiers, dashboard analytics and detail drawer, quick analyzer and context menu, shortlist notes/stars/import, Web Worker performance, `src/` restructure, test suite, CI and release workflow.
 
