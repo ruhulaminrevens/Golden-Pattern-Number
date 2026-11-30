@@ -1,3 +1,8 @@
+importScripts("history-db.js");
 "use strict";
 chrome.runtime.onMessage.addListener((m,s)=>{if(m?.type!=="GPN_LIVE_BADGE"||!s.tab?.id)return;const n=Number(m.count);if(!Number.isInteger(n)||n<0)return;chrome.action.setBadgeText({tabId:s.tab.id,text:n?String(Math.min(99,n))+(n>99?"+":""):""}).catch(()=>{});chrome.action.setBadgeBackgroundColor({tabId:s.tab.id,color:"#087c53"}).catch(()=>{});});
 chrome.tabs.onUpdated.addListener((id,change)=>{if(change.status==="loading"||change.url)chrome.action.setBadgeText({tabId:id,text:""}).catch(()=>{});});
+
+chrome.runtime.onMessage.addListener((m,s,reply)=>{if(m?.type!=="GPN_ARCHIVE")return;const u=s.url||s.tab?.url||"";let parsed;try{parsed=new URL(u);}catch{reply({ok:false});return;}const host=parsed.hostname.replace(/^www\./,""),paths={gp:["grameenphone.com",/^\/(bn\/)?shop\/devices\/sim\/buynow\//],bl:["d2c.banglalink.net",/^\/order-new-sim/],robi:["robi.com.bd",/^\/(en|bn)\/sim-services/],cirkle:[["cirkle.digital","bd.airtel.com"],/^\/(en|bn)\/sim-services/],tt:["sim.teletalk.com.bd",/^\/order-now\//]};const spec=paths[m.shop];if(!s.tab||s.frameId!==0||parsed.protocol!=="https:"||!spec||![].concat(spec[0]).includes(host)||!spec[1].test(parsed.pathname)||!Array.isArray(m.nums)){reply({ok:false});return;}const prefixes={gp:["013","017"],bl:["014","019"],robi:["018"],cirkle:["016"],tt:["015"]};GPNHistory.write(m.shop,m.nums.filter(n=>typeof n==="string"&&prefixes[m.shop].includes(n.slice(0,3))),parsed.origin+parsed.pathname).then(()=>reply({ok:true})).catch(e=>reply({ok:false,error:String(e)}));return true;});
+
+chrome.runtime.onMessage.addListener((m,s)=>{if(m?.type==="GPN_OPEN_DASHBOARD"&&s.tab)chrome.tabs.create({url:chrome.runtime.getURL("dashboard.html")}).catch(()=>{});});

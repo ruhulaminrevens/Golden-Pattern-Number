@@ -44,7 +44,7 @@ Golden numbers differ from the mathematical golden ratio (φ ≈ 1.6180339); the
 
 ## Privacy and limitations
 
-Uses activeTab, scripting, storage and narrow content-script matches for specified public SIM shop paths. No remote scripts, broad all-sites permission, automated requests, reminders, payment or booking. Scan public SIM sale listings only: unrelated contact numbers can also be detected. Data processed locally; only explicitly saved results persist. Top-level rendered text only, not canvas, images, hidden inventory or cross-origin frames. Confirm seller quote, ownership and current availability independently. Source links omit query/fragment for privacy. No live inventory API integration.
+Uses activeTab, scripting, storage and narrow content-script matches for specified public SIM shop paths. No remote scripts, broad all-sites permission, hidden API requests, reminders, payment or booking. Bounded opt-in refresh uses visible controls. Scan public SIM sale listings only: unrelated contact numbers can also be detected. Data processed locally; shortlist and observed shop numbers persist locally. Top-level rendered text only, not canvas, images, hidden inventory or cross-origin frames. Confirm seller quote, ownership and current availability independently. Source links omit query/fragment for privacy. No live inventory API integration.
 
 ## Tests
 
@@ -79,3 +79,11 @@ https://online.thedailystar.net/business/news/btrc-introduce-separate-sim-series
 - Scans SIM radio/checkbox options first; fallback scans compact number-only elements within the shop page, excludes footer/navigation/contact links, and filters by operator prefix. Fallback is heuristic, not inventory verification.
 - All supported shops can use bounded opt-in refresh if a unique named control is detected. GP Get new numbers / Banglalink Load More Number are named adapters. For unlabeled Robi/Cirkle/Teletalk icons, Link refresh icon accepts a user-clicked visible icon button and uses only that same connected element; if replaced or ambiguous, manually refresh or relink. No arbitrary click, hidden API, purchase or booking.
 - Show all detected SIM numbers includes non-matches; history remains session-only. Auto limits unchanged (10 attempts, at least 20 seconds apart, stops on exact match, hidden tab, no changed batch or unavailable control). Real operator DOM integration remains unverified.
+
+## v1.2.0 — Smart Search Engine
+
+- Local IndexedDB archive: up to 50,000 distinct shop+number observations, survives tab reload and browser restart. Oldest observations evicted at capacity; older v1.1.2 session history is not migrated. Archive is not live inventory. Clearing archive does not clear shortlist; a new observed batch can repopulate it.
+- Dashboard opens from popup or Live Panel; operator/match/digit filters, ranked top 10/50/100/250, filtered CSV, first/last seen, source links and custom pattern target generator.
+- Targeted search suggests brand suffixes and pattern examples, with one-click copy. Paste into operator search field and submit manually; no automatic search form submission or hidden API. GP/Teletalk remain refresh-based.
+- Configurable per-run refresh limit 1/3/5/10 and 20–120 second delay, opt-in sound for newly detected exact/brand matches. No scheduled task or booking. Session history remains capped at 500; dashboard is the persistent archive.
+- Tests: node tests.js, node live-tests.js, node shop-tests.js, node target-tests.js. Actual IndexedDB/browser/operator integration requires smoke testing.
