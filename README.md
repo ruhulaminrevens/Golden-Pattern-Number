@@ -7,7 +7,7 @@ Chrome / Edge Manifest V3 extension for mathematical Bangladesh SIM number disco
 1. [Download ZIP](https://github.com/ruhulaminrevens/Golden-Pattern-Number/archive/refs/heads/main.zip) and extract.
 2. Open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode.
 3. Click **Load unpacked**, select the extracted folder containing manifest.json, and pin the extension.
-4. Open a public SIM shop listing and display its number list. Click extension → **Scan current tab**.
+4. Open a supported SIM shop listing and display its number list. The Live panel appears automatically; no extension click needed. For unsupported pages use **Scan current tab**.
 
 ## Workflow
 
@@ -44,7 +44,7 @@ Golden numbers differ from the mathematical golden ratio (φ ≈ 1.6180339); the
 
 ## Privacy and limitations
 
-Only activeTab, scripting and storage permissions; no remote scripts, broad host permission, automated requests, reminders, payment or booking. Scan public SIM sale listings only: unrelated contact numbers can also be detected. Data processed locally; only explicitly saved results persist. Top-level rendered text only, not canvas, images, hidden inventory or cross-origin frames. Confirm seller quote, ownership and current availability independently. Source links omit query/fragment for privacy. No live inventory API integration.
+Uses activeTab, scripting, storage and narrow content-script matches for specified public SIM shop paths. No remote scripts, broad all-sites permission, automated requests, reminders, payment or booking. Scan public SIM sale listings only: unrelated contact numbers can also be detected. Data processed locally; only explicitly saved results persist. Top-level rendered text only, not canvas, images, hidden inventory or cross-origin frames. Confirm seller quote, ownership and current availability independently. Source links omit query/fragment for privacy. No live inventory API integration.
 
 ## Tests
 
@@ -52,10 +52,17 @@ Run `node tests.js`. Engine tests cover counts, all templates, distinct digits, 
 
 ## Files
 
-manifest.json · popup.html · style.css · popup.js · engine.js · tests.js · README.md
+manifest.json · popup.html · style.css · popup.js · engine.js · live.js · worker.js · tests.js · README.md
 
 ## References
 
 https://developer.chrome.com/docs/extensions/get-started/tutorial/scripts-activetab
 
 https://online.thedailystar.net/business/news/btrc-introduce-separate-sim-series-iot-m2m-devices-4050931
+
+## v1.1.0 — Live shop overlay
+
+- Automatically shows a floating, minimizable panel on supported GP, Banglalink, Robi and Airtel SIM paths; watches visible DOM changes only (350 ms debounce).
+- Green outlines mark exact templates/brand motifs; gold outlines mark other golden patterns; unrelated visible numbers may still be detected. Exact-match count appears on the toolbar badge. No auto-clicking or network polling.
+- Popup stores live preferences locally. Disable the panel using its checkbox. Teletalk and unsupported paths still use manual scan.
+- Existing shortlist and generator are preserved. After replacing files, reload the extension and refresh the shop tab. Browser smoke tests remain pending.
