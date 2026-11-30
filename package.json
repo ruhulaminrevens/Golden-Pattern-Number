@@ -1,6 +1,6 @@
 {
   "name": "golden-pattern-number",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Chrome / Edge Manifest V3 extension that finds, ranks and tracks golden Bangladesh SIM numbers locally.",
   "license": "UNLICENSED",

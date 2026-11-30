@@ -4,7 +4,7 @@
 
 <h1>Golden Pattern Number</h1>
 <p><strong>বাংলাদেশের Golden SIM Number খুঁজুন, যাচাই করুন, ট্র্যাক করুন — সম্পূর্ণ আপনার browser-এ।</strong></p>
-<p><strong>v2.0.0 — Intelligence Platform</strong> · Chrome / Edge Manifest V3 extension · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/releases/v2.0.0.md">Release notes</a></p>
+<p><strong>v2.0.1 — Intelligence Platform</strong> · Chrome / Edge Manifest V3 extension · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/releases/v2.0.1.md">Release notes</a></p>
 <p>
   <a href="#install--ইনস্টল">🚀 Install</a> ·
   <a href="#features--ফিচার">✨ Features</a> ·
@@ -22,7 +22,7 @@
 
 ## Install · ইনস্টল
 
-1. [Download ZIP](https://github.com/ruhulaminrevens/Golden-Pattern-Number/archive/refs/heads/main.zip) এবং extract করুন (অথবা Releases থেকে `golden-pattern-number-v2.0.0.zip`).
+1. [Download ZIP](https://github.com/ruhulaminrevens/Golden-Pattern-Number/archive/refs/heads/main.zip) এবং extract করুন (অথবা Releases থেকে `golden-pattern-number-v2.0.1.zip`).
 2. `chrome://extensions/` বা `edge://extensions/` খুলুন → **Developer mode** চালু করুন।
 3. **Load unpacked** → যে folder-এ `manifest.json` আছে সেটি select করুন → extension pin করুন।
 4. প্রথমবার install করলে Welcome dashboard খুলবে। Supported SIM shop-এর number list খুললে Live panel নিজে থেকেই আসবে।
@@ -39,7 +39,7 @@
 | ✦ **Pattern Studio** | All-series generation (39,060 candidates in a background worker), fixed middle, required ending, allowed digits, archive cross-check, operator-ready search value |
 | ⌕ **Quick analyzer** | যেকোনো text paste করুন বা page-এ text select করে right-click → *Analyze numbers with Golden Pattern* (Bangla digits ও +880 support) |
 | ★ **Shortlist** | Seller quote, note, star, CSV / JSON export, JSON import; popup, dashboard ও live panel-এ shared |
-| ⇅ **Data control** | Archive JSON backup + validated merge restore, CSV exports everywhere, clear archive |
+| ⇅ **Data control** | Archive JSON backup, merge-import of JSON backups and archive CSV exports (v1.3.0 / v2), CSV exports everywhere, clear archive |
 | 🎨 **Design** | Dark-first futuristic UI, light / system themes, keyboard focus states, reduced-motion support |
 
 <table>

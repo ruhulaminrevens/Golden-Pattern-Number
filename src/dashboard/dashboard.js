@@ -377,8 +377,20 @@
       const file = $("restoreFile").files[0];
       if (!file) return;
       if (file.size > 30000000) throw new Error("Backup too large");
-      const rows = S.backup(JSON.parse(await file.text()));
-      if (confirm("Merge " + rows.length.toLocaleString() + " validated observations?")) { await H.restore(rows); await load(); status("Merged " + rows.length + " backup records."); }
+      const text = await file.text();
+      // JSON backup, or a CSV archive export (v1.3.0 or v2) detected by extension or content.
+      const isCsv = /\.csv$/i.test(file.name) || /^\ufeff?\s*"?number"?\s*,/i.test(text);
+      let rows, skipped = 0, kind = "backup";
+      if (isCsv) { const r = S.historyCsv(text); rows = r.records; skipped = r.skipped; kind = "CSV"; }
+      else rows = S.backup(JSON.parse(text));
+      if (!rows.length) throw new Error("No valid observations found" + (skipped ? " (" + skipped + " rows skipped)." : "."));
+      const before = data.length, newCount = rows.filter(r => !data.some(a => a.id === r.id)).length;
+      const msg = "Merge " + rows.length.toLocaleString() + " validated observations from " + kind + "?\n" + newCount.toLocaleString() + " new, " + (rows.length - newCount).toLocaleString() + " already archived (dates are combined, nothing is deleted)." + (skipped ? "\n" + skipped + " invalid rows will be skipped." : "");
+      if (confirm(msg)) {
+        await H.restore(rows); await load();
+        const m = "Imported " + kind + ": " + rows.length.toLocaleString() + " records merged · archive " + before.toLocaleString() + " → " + data.length.toLocaleString() + (skipped ? " · " + skipped + " skipped" : "");
+        status(m); toast(m);
+      }
     } catch (e) { fail(e); } finally { $("restoreFile").value = ""; }
   };
   $("clear").onclick = async () => {

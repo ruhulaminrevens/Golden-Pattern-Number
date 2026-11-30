@@ -62,3 +62,35 @@ test("brand quick targets", () => {
   assert.ok(!T.query("12"));
   assert.ok(!T.query("abc"));
 });
+
+test("archive CSV import: v1.3.0 export format", () => {
+  const csv = "﻿\"Number\",\"Shop\",\"Score\",\"Patterns\",\"First seen\",\"Last seen\",\"Source\"\r\n" +
+    "\"'01325446644\",\"Grameenphone\",\"55\",\"\",\"2026-11-30T08:04:35.841Z\",\"2026-11-30T08:39:30.966Z\",\"https://www.grameenphone.com/shop/devices/sim/buynow/382\"\r\n" +
+    "\"'01890325523\",\"Robi\",\"25\",\"AA ABC ABC | BB ABC ABC\",\"2026-11-30T08:46:14.117Z\",\"2026-11-30T08:46:14.117Z\",\"https://www.robi.com.bd/en/sim-services\"\r\n" +
+    "\"'01325446644\",\"Grameenphone\",\"55\",\"\",\"2026-11-29T08:00:00.000Z\",\"2026-11-30T09:00:00.000Z\",\"https://www.grameenphone.com/shop/devices/sim/buynow/382?ref=x\"\r\n";
+  const r = S.historyCsv(csv);
+  assert.equal(r.total, 3);
+  assert.equal(r.skipped, 0);
+  assert.equal(r.records.length, 2, "duplicate shop+number merged");
+  const gp = r.records.find(x => x.shop === "gp");
+  assert.equal(gp.id, "gp:01325446644");
+  assert.equal(gp.firstSeen, Date.parse("2026-11-29T08:00:00.000Z"));
+  assert.equal(gp.lastSeen, Date.parse("2026-11-30T09:00:00.000Z"));
+  assert.ok(!gp.url.includes("?"));
+  assert.equal(r.records.find(x => x.shop === "robi").n, "01890325523");
+});
+
+test("archive CSV import: v2 export columns, skipping invalid rows", () => {
+  const csv = "Number,Shop,Tier,Score,Templates,Signals,First seen,Last seen,Source\n" +
+    "'01644423423,Cirkle / Airtel,Legend,110,AA ABC ABC,\"Exact template | Repeated triple\",2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,https://cirkle.digital/bn/sim-services\n" +
+    "'01744423423,Grameenphone,Gold,40,,,not-a-date,also-bad,https://www.grameenphone.com/shop/devices/sim/buynow/1\n" +
+    "'01744423423,Banglalink,Gold,40,,,2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,https://d2c.banglalink.net/order-new-sim\n" +
+    "'01544423423,Teletalk,Gold,40,,,2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,https://evil.example/x\n";
+  const r = S.historyCsv(csv);
+  assert.equal(r.records.length, 1);
+  assert.equal(r.records[0].shop, "cirkle");
+  assert.equal(r.skipped, 3, "bad dates, prefix not of that shop, foreign URL");
+  assert.throws(() => S.historyCsv("a,b\n1,2"), /Number, Shop and Last seen/);
+  assert.throws(() => S.historyCsv(""), /empty/);
+  assert.deepEqual(S.parseCsv('"a,""b""",c\r\n\r\nd'), [['a,"b"', "c"], ["d"]]);
+});
