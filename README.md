@@ -63,6 +63,12 @@ https://online.thedailystar.net/business/news/btrc-introduce-separate-sim-series
 ## v1.1.0 — Live shop overlay
 
 - Automatically shows a floating, minimizable panel on supported GP, Banglalink, Robi and Airtel SIM paths; watches visible DOM changes only (350 ms debounce).
-- Green outlines mark exact templates/brand motifs; gold outlines mark other golden patterns; unrelated visible numbers may still be detected. Exact-match count appears on the toolbar badge. No auto-clicking or network polling.
+- Green outlines mark exact templates/brand motifs; gold outlines mark other golden patterns; unrelated visible numbers may still be detected. Exact-match count appears on the toolbar badge. No network polling. v1.1.1 adds optional bounded GP refresh.
 - Popup stores live preferences locally. Disable the panel using its checkbox. Teletalk and unsupported paths still use manual scan.
 - Existing shortlist and generator are preserved. After replacing files, reload the extension and refresh the shop tab. Browser smoke tests remain pending.
+
+## v1.1.1 — Refresh and History
+
+- DOM monitoring plus local rescan every two seconds on the visible tab. Current list, batch counter, last scan, and session history (500 unique numbers). History resets on reload or preference change; older results are not stock claims.
+- GP Buy Now pages: optional Start auto uses the visible Get new numbers control, max 10 attempts, 20 seconds apart. Stops at exact/brand match, hidden tab, missing control, no changed batch within 12 seconds, or user stop. No direct API or booking. Scripted clicks may not work on every site; manual refresh always available.
+- Other supported shops: passive scanning, manual refresh. Run node live-tests.js. Actual Chrome/shop integration remains to be tested.
