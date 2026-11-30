@@ -10,7 +10,8 @@ test("rank filters and puts archive observations first", () => {
   assert.ok(S.rank(E, { ...o, middle: "25" }).every(r => r.n.slice(3, 5) === "25"));
   assert.ok(S.rank(E, { ...o, digits: "234" }).every(r => [...r.n.slice(3)].every(d => "234".includes(d))));
   assert.equal(S.rank(E, o, [{ n: "01344423423" }])[0].n, "01344423423");
-  assert.throws(() => S.rank(E, { ...o, patterns: [] }), /1–30/);
+  assert.throws(() => S.rank(E, { ...o, patterns: [] }), /1–100/);
+  assert.throws(() => S.rank(E, { ...o, prefixes: E.ACTIVE_PREFIXES, patterns: ["XX ABC ABC"] }), /limit 500,000/);
   assert.throws(() => S.rank(E, { ...o, middle: "1" }), /Invalid/);
   const r = S.rank(E, { prefixes: ["013"], patterns: ["AA ABC ABC"], brand: "NABIAD" });
   assert.ok(r.length > 0, "missing optional fields default to empty");

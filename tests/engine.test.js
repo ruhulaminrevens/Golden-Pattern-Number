@@ -90,3 +90,35 @@ test("generation stays fast", () => {
   for (const n of all.slice(0, 20000)) E.analyze(n);
   assert.ok(performance.now() - t0 < 3000, "took " + (performance.now() - t0));
 });
+
+test("template library: valid, no structural duplicates, classic set unchanged", () => {
+  assert.deepEqual(E.LIBRARY[0].templates, E.patterns);
+  assert.equal(E.patterns.length, 14);
+  const seen = new Map();
+  for (const t of E.ALL_TEMPLATES) {
+    const c = E.clean(t);
+    assert.ok(!seen.has(c), t + " duplicates " + seen.get(c));
+    seen.set(c, t);
+  }
+  assert.ok(E.ALL_TEMPLATES.length >= 50, "library has " + E.ALL_TEMPLATES.length);
+  for (const g of E.LIBRARY) assert.ok(g.label && g.hint && g.templates.length, g.id);
+});
+
+test("wildcard X and the requested pattern shapes", () => {
+  assert.ok(E.match("01398334433", "XX AA BB AA"), "AA BB AA ending");
+  assert.ok(!E.match("01398333333", "XX AA BB AA"), "A and B must differ");
+  assert.ok(E.match("01377121212", "XX AB AB AB"), "X may equal a letter");
+  assert.ok(E.match("01398344553", "XX AB BC CA"), "AB BC CA chain");
+  assert.ok(E.match("01398123123", "XX ABC ABC"));
+  assert.ok(E.match("01312344321", "ABCD DCBA"));
+  assert.ok(E.match("01312341234", "ABCD ABCD"));
+  assert.equal(E.generate(["013"], ["XX AA BB AA"]).length, 9000);
+  assert.equal(E.templateSize("XX ABC ABC"), 72000);
+  assert.equal(E.estimate(["013", "017"], ["AA ABC ABC", "XX AA BB AA"]), 2 * (720 + 9000));
+  for (const g of E.LIBRARY) for (const t of g.templates) {
+    const n = E.generate(["013"], [t]);
+    assert.equal(n.length, E.templateSize(t), t);
+    assert.ok(E.match(n[0], t) && E.match(n[n.length - 1], t), t);
+    assert.ok(E.analyze(n[0], [t]).hits.includes(t), t);
+  }
+});

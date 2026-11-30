@@ -48,7 +48,30 @@
   for (const t of E.TIERS) opt($("tierFilter"), t.id, t.label);
   for (const [p, o] of Object.entries(E.operators)) opt($("prefix"), p, p + " · " + o);
   $("prefix").value = "013";
-  for (const p of E.patterns) { const l = el("label"), c = el("input"); c.type = "checkbox"; c.value = p; c.checked = true; l.append(c, document.createTextNode(p)); $("patterns").append(l); }
+  // Template library grouped by family; Classic 14 selected by default.
+  for (const g of E.LIBRARY) {
+    const fs = el("fieldset", null, "tgroup"), lg = el("legend"), grid = el("div", null, "pattern-grid"), count = el("span", "", "count");
+    const setAll = v => { for (const c of grid.querySelectorAll("input")) c.checked = v; updateEstimate(); };
+    lg.append(el("span", g.label), count, el("span", g.hint, "muted"), button("All", () => setAll(true)), button("None", () => setAll(false)));
+    for (const p of g.templates) {
+      const l = el("label", null, null, { title: E.templateSize(p).toLocaleString() + " numbers per series" }), c = el("input");
+      c.type = "checkbox"; c.value = p; c.checked = g.id === "classic";
+      l.append(c, document.createTextNode(p)); grid.append(l);
+    }
+    fs.append(lg, grid); $("patterns").append(fs);
+  }
+  function updateEstimate() {
+    for (const fs of $("patterns").querySelectorAll(".tgroup")) {
+      const all = fs.querySelectorAll("input").length, on = fs.querySelectorAll("input:checked").length;
+      fs.querySelector(".count").textContent = on + "/" + all;
+    }
+    try {
+      const o = options(), n = E.estimate(o.prefixes, o.patterns.filter(p => { try { E.clean(p); return true; } catch { return false; } }));
+      $("estimate").textContent = o.patterns.length + " templates · up to " + n.toLocaleString() + " candidates" + (n > S.MAX_CANDIDATES ? " — over the " + S.MAX_CANDIDATES.toLocaleString() + " limit, pick one series or fewer templates" : "");
+      $("estimate").style.color = n > S.MAX_CANDIDATES ? "var(--danger)" : "";
+    } catch { $("estimate").textContent = ""; }
+  }
+  $("patterns").addEventListener("change", updateEstimate);
   for (const [label, pts] of E.SCORE_GUIDE) $("scoreTable").append(el("span", label), el("span", "+" + pts));
 
   U.loadTheme().then(t => { $("themeName").textContent = t; }); U.watchTheme();
@@ -344,8 +367,9 @@
   }, 220));
   $("aPrev").onclick = () => { aPage--; render(); }; $("aNext").onclick = () => { aPage++; render(); };
   $("gPrev").onclick = () => { gPage--; renderGenerated(); }; $("gNext").onclick = () => { gPage++; renderGenerated(); };
-  $("allPatterns").onclick = () => { for (const c of $("patterns").querySelectorAll("input")) c.checked = true; };
-  $("noPatterns").onclick = () => { for (const c of $("patterns").querySelectorAll("input")) c.checked = false; };
+  $("allPatterns").onclick = () => { for (const c of $("patterns").querySelectorAll("input")) c.checked = true; updateEstimate(); };
+  $("noPatterns").onclick = () => { for (const c of $("patterns").querySelectorAll("input")) c.checked = false; updateEstimate(); };
+  for (const id of ["prefix", "custom"]) $(id).addEventListener(id === "custom" ? "input" : "change", updateEstimate);
   $("brand").oninput = showTargets;
   $("targetShop").onchange = showQuery; $("targetNumber").oninput = showQuery;
   $("copyQuery").onclick = () => { const q = S.query($("targetNumber").value.trim(), $("targetShop").value); if (q) U.copy(q.value).catch(fail); };
@@ -445,7 +469,7 @@
     } catch {}
   }
 
-  showQuery(); renderGenerated(); renderAnalyzed();
+  showQuery(); renderGenerated(); renderAnalyzed(); updateEstimate();
   load().then(() => { $("brand").value = prefs.brand || "NABIAD"; showTargets(); pending(); });
   window.addEventListener("focus", pending);
 })();

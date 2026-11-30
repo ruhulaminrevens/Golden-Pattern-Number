@@ -9,7 +9,7 @@
     cirkle: ["cirkle.digital", "www.cirkle.digital", "bd.airtel.com", "www.bd.airtel.com"],
     tt: ["sim.teletalk.com.bd"]
   };
-  const MAX_RECORDS = 50000;
+  const MAX_RECORDS = 50000, MAX_TEMPLATES = 100, MAX_CANDIDATES = 500000;
 
   function shopFor(n) { return Object.keys(prefixes).find(k => prefixes[k].includes(n.slice(0, 3))) || null; }
 
@@ -19,8 +19,10 @@
    */
   function rank(E, o, archive = []) {
     const ps = [...new Set(o.patterns)], pre = [...new Set(o.prefixes)];
-    if (!ps.length || ps.length > 30 || !pre.length || pre.some(p => !Object.hasOwn(E.operators, p))) throw new Error("Select 1–30 templates and valid series.");
+    if (!ps.length || ps.length > MAX_TEMPLATES || !pre.length || pre.some(p => !Object.hasOwn(E.operators, p))) throw new Error("Select 1–" + MAX_TEMPLATES + " templates and valid series.");
     ps.forEach(E.clean);
+    const size = E.estimate(pre, ps);
+    if (size > MAX_CANDIDATES) throw new Error("This selection would create up to " + size.toLocaleString() + " candidates (limit " + MAX_CANDIDATES.toLocaleString() + "). Pick one series or fewer large templates such as XX ABC ABC.");
     const middle = o.middle || "", suffix = o.suffix || "", digits = o.digits || "";
     if (!/^(\d{2})?$/.test(middle) || !/^\d{0,8}$/.test(suffix) || !/^\d{0,10}$/.test(digits)) throw new Error("Invalid middle, ending or allowed digits.");
     const known = new Set(archive.map(r => r.n));
@@ -155,5 +157,5 @@
     return { byShop, byTier, topTags, daily, start };
   }
 
-  globalThis.GPNStudio = { prefixes, hosts, MAX_RECORDS, shopFor, rank, query, backup, historyCsv, parseCsv, shortlist, insights };
+  globalThis.GPNStudio = { prefixes, hosts, MAX_RECORDS, MAX_TEMPLATES, MAX_CANDIDATES, shopFor, rank, query, backup, historyCsv, parseCsv, shortlist, insights };
 })();

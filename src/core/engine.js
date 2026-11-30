@@ -8,7 +8,7 @@
  */
 "use strict";
 (() => {
-  const VERSION = "2.0.1";
+  const VERSION = "2.1.0";
 
   /** 14 written templates (13 structural types). Positions are the 8 digits after the 3-digit prefix. */
   const patterns = [
@@ -18,6 +18,31 @@
     "CB AAC AAB", "BC AAB AAC",
     "AA ABB ABB", "BB ABB ABB"
   ];
+
+  /**
+   * Template library grouped by family. "Classic 14" is the original set and stays the default
+   * selection; other families are opt-in. X = any digit. All templates are 8 positions after the prefix.
+   */
+  const LIBRARY = [
+    { id: "classic", label: "Classic 14", hint: "The original golden templates.", templates: patterns },
+    { id: "ending", label: "6-digit endings", hint: "Pattern in the last six; first two free.", templates: [
+      "XX AA BB AA", "XX AB AB AB", "XX ABC ABC", "XX ABC CBA", "XX AA BB CC", "XX AAA BBB",
+      "XX AB BC CA", "XX AAB AAB", "XX ABB ABB", "XX ABA ABA", "XX ABB BBA", "XX AAA AAA",
+      "XX ABC BCA", "XX AB BA AB"
+    ] },
+    { id: "mirror", label: "Full mirror", hint: "All 8 digits read the same backwards.", templates: [
+      "ABCD DCBA", "AABB BBAA", "ABBA ABBA", "AABC CBAA", "ABAB BABA", "AAAB BAAA", "ABBB BBBA", "ABCC CCBA"
+    ] },
+    { id: "blocks", label: "Repeating blocks", hint: "Blocks of 2 or 4 that repeat.", templates: [
+      "ABCD ABCD", "ABAB ABAB", "AABB AABB", "ABAB CDCD", "AAAA BBBB", "AAAA AAAA",
+      "ABC ABC AB", "AAB AAB AA", "AAAB AAAB", "ABBB ABBB"
+    ] },
+    { id: "pairs", label: "Pairs & rotations", hint: "AB · BC · CA style chains and pair sets.", templates: [
+      "AA BB CC DD", "AB BC CD DA", "AB BC CA AB", "AB BA CD DC", "AB AB CC DD",
+      "AB CD CD AB", "AA BC BC AA", "AB BC CA BC"
+    ] }
+  ];
+  const ALL_TEMPLATES = [...new Set(LIBRARY.flatMap(g => g.templates))];
 
   const operators = {
     "011": "Legacy / inactive",
@@ -84,10 +109,17 @@
 
   function isValid(n) { return VALID_RE.test(String(n)); }
 
-  /** Normalise a template to 8 chars of A–D / 0–9 or throw. */
+  /**
+   * Normalise a template to 8 chars or throw. A–D are letters (distinct letters = distinct digits),
+   * 0–9 are fixed digits and X is a wildcard ("any digit", unconstrained, may equal a letter).
+   */
+  const cleanCache = new Map();
   function clean(p) {
-    const s = String(p).toUpperCase().replace(/[\s-]/g, "");
-    if (!/^[A-D0-9]{8}$/.test(s)) throw new Error("Template must have 8 positions: A–D or digits.");
+    const key = String(p), hit = cleanCache.get(key);
+    if (hit) return hit;
+    const s = key.toUpperCase().replace(/[\s-]/g, "");
+    if (!/^[A-DX0-9]{8}$/.test(s)) throw new Error("Template must have 8 positions: A–D, X (any digit) or digits.");
+    if (cleanCache.size < 5000) cleanCache.set(key, s);
     return s;
   }
 
@@ -96,18 +128,56 @@
     return list.filter(p => { try { clean(p); return true; } catch { return false; } });
   }
 
-  /** Does number n fit template p? Distinct letters must be distinct digits; literals must match. */
+  /** Compiled form of a template: fixed digits and, per letter, the positions it occupies. Cached. */
+  const compiled = new Map();
+  function compile(p) {
+    const key = String(p);
+    let c = compiled.get(key);
+    if (c) return c;
+    const s = clean(p), fixed = [], groups = {};
+    for (let i = 0; i < 8; i++) {
+      const ch = s[i];
+      if (ch === "X") continue;
+      if (ch >= "0" && ch <= "9") fixed.push(i, ch);
+      else (groups[ch] = groups[ch] || []).push(i + 3);
+    }
+    c = { fixed, groups: Object.values(groups) };
+    for (let i = 0; i < fixed.length; i += 2) fixed[i] += 3;
+    if (compiled.size < 5000) compiled.set(key, c);
+    return c;
+  }
+
+  /** Does number n fit template p? Distinct letters must be distinct digits; literals must match; X matches anything. */
   function match(n, p) {
     if (!VALID_RE.test(n)) return false;
-    const s = clean(p), v = n.slice(3), map = Object.create(null), used = new Set();
-    for (let i = 0; i < 8; i++) {
-      const c = s[i], d = v[i];
-      if (c >= "0" && c <= "9") { if (c !== d) return false; continue; }
-      if (c in map) { if (map[c] !== d) return false; continue; }
-      if (used.has(d)) return false;
-      map[c] = d; used.add(d);
+    return fits(n, compile(p));
+  }
+  function fits(n, c) {
+    const f = c.fixed;
+    for (let i = 0; i < f.length; i += 2) if (n[f[i]] !== f[i + 1]) return false;
+    let used = 0;
+    for (const g of c.groups) {
+      const d = n[g[0]];
+      for (let j = 1; j < g.length; j++) if (n[g[j]] !== d) return false;
+      const bit = 1 << (d.charCodeAt(0) - 48);
+      if (used & bit) return false;
+      used |= bit;
     }
     return true;
+  }
+
+  /** Numbers one template yields per prefix: 10·9·8… for letters, ×10 per wildcard. */
+  function templateSize(p) {
+    const s = clean(p), letters = new Set(s.match(/[A-D]/g) || []).size, wild = (s.match(/X/g) || []).length;
+    let k = 1;
+    for (let i = 0; i < letters; i++) k *= 10 - i;
+    return k * 10 ** wild;
+  }
+
+  /** Upper bound of candidates for a generation run (before de-duplication). */
+  function estimate(prefixes, ps) {
+    const pre = [...new Set(prefixes)].filter(p => Object.hasOwn(operators, p)).length;
+    return ps.reduce((sum, p) => sum + templateSize(p), 0) * pre;
   }
 
   /** Enumerate every number that fits the templates for the given prefixes (unknown prefixes ignored). */
@@ -116,11 +186,16 @@
     const out = new Set();
     for (const p of ps) {
       const s = clean(p), vars = [...new Set(s.match(/[A-D]/g) || [])], digits = new Array(vars.length);
+      const wild = [...s].map((c, i) => c === "X" ? i : -1).filter(i => i >= 0);
       const used = new Array(10).fill(false);
       const emit = () => {
-        let x = "";
-        for (let i = 0; i < 8; i++) { const k = vars.indexOf(s[i]); x += k < 0 ? s[i] : digits[k]; }
-        for (const q of pre) out.add(q + x);
+        const base = [];
+        for (let i = 0; i < 8; i++) { const k = vars.indexOf(s[i]); base.push(k < 0 ? s[i] : digits[k]); }
+        const fill = w => {
+          if (w === wild.length) { const x = base.join(""); for (const q of pre) out.add(q + x); return; }
+          for (let d = 0; d < 10; d++) { base[wild[w]] = String(d); fill(w + 1); }
+        };
+        fill(0);
       };
       const walk = depth => {
         if (depth === vars.length) { emit(); return; }
@@ -147,7 +222,7 @@
    * additive score, tier and operator label. Backwards compatible with v1 fields.
    */
   function analyze(n, ps = patterns, brand = "NABIAD") {
-    const x = n.slice(3), tail = n.slice(-6), hits = ps.filter(p => match(n, p)), tags = [], points = [];
+    const valid = VALID_RE.test(n), x = n.slice(3), tail = n.slice(-6), hits = valid ? ps.filter(p => fits(n, compile(p))) : [], tags = [], points = [];
     let score = 0;
     const add = (tag, v) => { tags.push(tag); points.push({ tag, points: v }); score += v; };
 
@@ -189,8 +264,8 @@
   }
 
   globalThis.GPN = {
-    VERSION, patterns, operators, ACTIVE_PREFIXES, GOLDEN_TAGS, TIERS, SCORE_GUIDE,
-    extract, isValid, clean, safeTemplates, match, generate, phoneword, analyze,
+    VERSION, patterns, LIBRARY, ALL_TEMPLATES, operators, ACTIVE_PREFIXES, GOLDEN_TAGS, TIERS, SCORE_GUIDE,
+    extract, isValid, clean, safeTemplates, match, templateSize, estimate, generate, phoneword, analyze,
     tierOf, isExact, isGolden, format, digitStats
   };
 })();

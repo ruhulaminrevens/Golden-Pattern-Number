@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Golden Pattern Number",
   "short_name": "Golden Pattern",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Find, rank and track golden Bangladesh SIM numbers locally: 14 templates, brand phonewords, live shop panel and Intelligence Studio.",
   "minimum_chrome_version": "116",
   "icons": {

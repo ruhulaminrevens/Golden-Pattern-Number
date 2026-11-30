@@ -4,7 +4,7 @@
 
 <h1>Golden Pattern Number</h1>
 <p><strong>বাংলাদেশের Golden SIM Number খুঁজুন, যাচাই করুন, ট্র্যাক করুন — সম্পূর্ণ আপনার browser-এ।</strong></p>
-<p><strong>v2.0.1 — Intelligence Platform</strong> · Chrome / Edge Manifest V3 extension · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/releases/v2.0.1.md">Release notes</a></p>
+<p><strong>v2.1.0 — Intelligence Platform</strong> · Chrome / Edge Manifest V3 extension · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/releases/v2.1.0.md">Release notes</a></p>
 <p>
   <a href="#install--ইনস্টল">🚀 Install</a> ·
   <a href="#features--ফিচার">✨ Features</a> ·
@@ -22,7 +22,7 @@
 
 ## Install · ইনস্টল
 
-1. [Download ZIP](https://github.com/ruhulaminrevens/Golden-Pattern-Number/archive/refs/heads/main.zip) এবং extract করুন (অথবা Releases থেকে `golden-pattern-number-v2.0.1.zip`).
+1. [Download ZIP](https://github.com/ruhulaminrevens/Golden-Pattern-Number/archive/refs/heads/main.zip) এবং extract করুন (অথবা Releases থেকে `golden-pattern-number-v2.1.0.zip`).
 2. `chrome://extensions/` বা `edge://extensions/` খুলুন → **Developer mode** চালু করুন।
 3. **Load unpacked** → যে folder-এ `manifest.json` আছে সেটি select করুন → extension pin করুন।
 4. প্রথমবার install করলে Welcome dashboard খুলবে। Supported SIM shop-এর number list খুললে Live panel নিজে থেকেই আসবে।
@@ -34,7 +34,7 @@
 | Area | What you get |
 |---|---|
 | 🛰️ **Live panel** | GP, Banglalink, Robi, Cirkle/Airtel ও Teletalk-এর official SIM pages-এ floating panel, golden numbers outline, tier badges, toolbar badge, session history, one-click ☆ save, bounded opt-in auto refresh (1–10 attempts, 20–120 s apart) |
-| 🧠 **Pattern engine** | 14 templates (13 structural types), custom templates, brand phoneword (NABIAD → 622423), 16 scoring signals, per-signal breakdown, 5 tiers |
+| 🧠 **Pattern engine** | 54-template library in 5 families (Classic 14, 6-digit endings, full mirror, repeating blocks, pairs & rotations), `X` wildcard, custom templates, brand phoneword (NABIAD → 622423), 16 scoring signals, per-signal breakdown, 5 tiers |
 | 📊 **Intelligence Studio** | Overview analytics (tiers, 14-day activity, top signals, operators), ranked archive with operator / match / tier / recency filters, number detail drawer with digit profile, `/` global search |
 | ✦ **Pattern Studio** | All-series generation (39,060 candidates in a background worker), fixed middle, required ending, allowed digits, archive cross-check, operator-ready search value |
 | ⌕ **Quick analyzer** | যেকোনো text paste করুন বা page-এ text select করে right-click → *Analyze numbers with Golden Pattern* (Bangla digits ও +880 support) |
@@ -64,15 +64,17 @@ Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> opens the dashboard · <
 
 ## Patterns
 
-```
-AA ABC ABC   BB ABC ABC   CC ABC ABC
-AA ABC CBA   BB ABC CBA   CC ABC CBA
-AA AAB BAA   AA AAB AAB   BB AAB BAA   BB AAB AAB
-CB AAC AAB   BC AAB AAC
-AA ABB ABB   BB ABB ABB
-```
+Templates describe the 8 digits after the 3-digit prefix. **A–D** are letters (distinct letters = distinct digits), **X** is any digit, and **0–9** are fixed digits. Pick whole families or single templates in the popup (*Search preferences*) or in Pattern Studio; Classic 14 is selected by default.
 
-14 written templates, 13 structural types (CB AAC AAB and BC AAB AAC are equivalent under swapping B/C). Distinct letters map to distinct digits. Custom templates have exactly eight positions after the prefix (A–D or fixed digits; literals can equal letters). The built-ins yield 5,580 candidates per prefix, 39,060 across the seven active series and 50,220 across all nine prefixes.
+| Family | Templates |
+|---|---|
+| **Classic 14** (default) | AA ABC ABC · BB ABC ABC · CC ABC ABC · AA ABC CBA · BB ABC CBA · CC ABC CBA · AA AAB BAA · AA AAB AAB · BB AAB BAA · BB AAB AAB · CB AAC AAB · BC AAB AAC · AA ABB ABB · BB ABB ABB |
+| **6-digit endings** | XX AA BB AA · XX AB AB AB · XX ABC ABC · XX ABC CBA · XX AA BB CC · XX AAA BBB · XX AB BC CA · XX AAB AAB · XX ABB ABB · XX ABA ABA · XX ABB BBA · XX AAA AAA · XX ABC BCA · XX AB BA AB |
+| **Full mirror** | ABCD DCBA · AABB BBAA · ABBA ABBA · AABC CBAA · ABAB BABA · AAAB BAAA · ABBB BBBA · ABCC CCBA |
+| **Repeating blocks** | ABCD ABCD · ABAB ABAB · AABB AABB · ABAB CDCD · AAAA BBBB · AAAA AAAA · ABC ABC AB · AAB AAB AA · AAAB AAAB · ABBB ABBB |
+| **Pairs & rotations** | AA BB CC DD · AB BC CD DA · AB BC CA AB · AB BA CD DC · AB AB CC DD · AB CD CD AB · AA BC BC AA · AB BC CA BC |
+
+Classic 14 has 13 structural types (CB AAC AAB and BC AAB AAC are equivalent under swapping B/C) and yields 5,580 candidates per prefix, 39,060 across the seven active series and 50,220 across all nine prefixes. Ending templates with three letters (e.g. XX ABC ABC) yield 72,000 per series, so a single generation run is capped at 500,000 candidates and the UI shows the estimate before you generate.
 
 011 is legacy/inactive and 012 reserved/unconfirmed (both off by default). 013/017 Grameenphone · 014/019 Banglalink · 015 Teletalk · 016 Airtel/Robi · 018 Robi. Mobile number portability means a prefix is not proof of the current operator.
 
