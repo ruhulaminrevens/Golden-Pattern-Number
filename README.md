@@ -72,3 +72,10 @@ https://online.thedailystar.net/business/news/btrc-introduce-separate-sim-series
 - DOM monitoring plus local rescan every two seconds on the visible tab. Current list, batch counter, last scan, and session history (500 unique numbers). History resets on reload or preference change; older results are not stock claims.
 - GP Buy Now pages: optional Start auto uses the visible Get new numbers control, max 10 attempts, 20 seconds apart. Stops at exact/brand match, hidden tab, missing control, no changed batch within 12 seconds, or user stop. No direct API or booking. Scripted clicks may not work on every site; manual refresh always available.
 - Other supported shops: passive scanning, manual refresh. Run node live-tests.js. Actual Chrome/shop integration remains to be tested.
+
+## v1.1.2 — Multi-operator live scan
+
+- Adds Cirkle and Teletalk number-selection routes and Robi bare-domain/localized variants. Teletalk requires manual delivery selection and Continue first; extension never clicks Continue.
+- Scans SIM radio/checkbox options first; fallback scans compact number-only elements within the shop page, excludes footer/navigation/contact links, and filters by operator prefix. Fallback is heuristic, not inventory verification.
+- All supported shops can use bounded opt-in refresh if a unique named control is detected. GP Get new numbers / Banglalink Load More Number are named adapters. For unlabeled Robi/Cirkle/Teletalk icons, Link refresh icon accepts a user-clicked visible icon button and uses only that same connected element; if replaced or ambiguous, manually refresh or relink. No arbitrary click, hidden API, purchase or booking.
+- Show all detected SIM numbers includes non-matches; history remains session-only. Auto limits unchanged (10 attempts, at least 20 seconds apart, stops on exact match, hidden tab, no changed batch or unavailable control). Real operator DOM integration remains unverified.

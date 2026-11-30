@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Golden Pattern Number",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Local mathematical SIM pattern finder and generator for Bangladesh.",
   "permissions": [
     "activeTab",
@@ -21,11 +21,23 @@
         "https://grameenphone.com/bn/shop/devices/sim/*",
         "https://d2c.banglalink.net/order-new-sim*",
         "https://www.robi.com.bd/en/sim-services*",
-        "https://www.bd.airtel.com/bn/sim-services*"
+        "https://www.bd.airtel.com/bn/sim-services*",
+        "https://robi.com.bd/en/sim-services*",
+        "https://robi.com.bd/bn/sim-services*",
+        "https://www.robi.com.bd/bn/sim-services*",
+        "https://cirkle.digital/bn/sim-services*",
+        "https://cirkle.digital/en/sim-services*",
+        "https://www.cirkle.digital/bn/sim-services*",
+        "https://www.cirkle.digital/en/sim-services*",
+        "https://bd.airtel.com/bn/sim-services*",
+        "https://bd.airtel.com/en/sim-services*",
+        "https://www.bd.airtel.com/en/sim-services*",
+        "https://sim.teletalk.com.bd/order-now/*"
       ],
       "js": [
         "engine.js",
         "live-core.js",
+        "shop-adapters.js",
         "live.js"
       ],
       "run_at": "document_idle"

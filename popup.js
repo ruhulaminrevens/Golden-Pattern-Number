@@ -1,6 +1,6 @@
 "use strict";
 const E=globalThis.GPN,$=id=>document.getElementById(id);
-const shops={"GP SIM shop":"https://www.grameenphone.com/shop/devices/sim","GP Premium SIM":"https://www.grameenphone.com/bn/shop/devices/sim/buynow/382","Banglalink":"https://d2c.banglalink.net/order-new-sim","Robi":"https://www.robi.com.bd/en/sim-services","Airtel":"https://www.bd.airtel.com/bn/sim-services?requestType=DR","Teletalk":"https://sim.teletalk.com.bd:8443/"};
+const shops={"GP SIM shop":"https://www.grameenphone.com/shop/devices/sim","GP Premium SIM":"https://www.grameenphone.com/bn/shop/devices/sim/buynow/382","Banglalink":"https://d2c.banglalink.net/order-new-sim","Robi":"https://robi.com.bd/en/sim-services?type=prepaid-sim-purchase","Cirkle / Airtel":"https://cirkle.digital/bn/sim-services?type=prepaid-sim-purchase","Teletalk":"https://sim.teletalk.com.bd:8443/order-now/prepaid/1"};
 let results=[],saved=[],page=0,view="find",busy=false;const size=25;
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function chip(parent,value,checked,label){const l=el("label"),i=el("input");i.type="checkbox";i.value=value;i.checked=checked;l.append(i,document.createTextNode(" "+label));parent.append(l);}
