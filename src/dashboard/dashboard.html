@@ -116,10 +116,10 @@
           <label>Allowed digits after prefix (optional)<input id="digits" maxlength="10" placeholder="234567" inputmode="numeric"></label>
           <h3>02 · Mathematical templates</h3>
           <div class="actions"><button id="allPatterns" type="button">Select all</button><button id="noPatterns" type="button">Clear</button></div>
-          <div id="patterns" class="pattern-grid"></div>
-          <label>Custom templates (one per line)<textarea id="custom" rows="2" placeholder="AA ABC ABC"></textarea></label>
-          <p class="hint">Eight positions after prefix; distinct letters represent distinct digits. Fixed literals may equal a letter.</p>
-          <button id="generate" class="primary" type="button">Generate &amp; rank</button>
+          <div id="patterns" class="tgroups"></div>
+          <label>Custom templates (one per line)<textarea id="custom" rows="2" placeholder="XX AB CD AB"></textarea></label>
+          <p class="hint">Eight positions after prefix. A–D: distinct letters are distinct digits · X: any digit · 0–9: fixed digit (may equal a letter).</p>
+          <div class="actions"><button id="generate" class="primary" type="button">Generate &amp; rank</button><span id="estimate" class="hint"></span></div>
         </div>
         <div class="subpanel">
           <h3>03 · Brand quick targets</h3>

@@ -2,6 +2,9 @@
 
 All notable changes. Versions follow `manifest.json`. Full notes live in [`docs/releases/`](docs/releases/).
 
+## v2.1.0 — Template library (2026-11-30)
+See [docs/releases/v2.1.0.md](docs/releases/v2.1.0.md). 40 new templates in four families (6-digit endings such as AA BB AA and AB BC CA, full mirror, repeating blocks, pairs & rotations), `X` any-digit wildcard, grouped picker with per-family All/None, live candidate estimate, faster compiled matching.
+
 ## v2.0.1 — CSV history import (2026-11-30)
 See [docs/releases/v2.0.1.md](docs/releases/v2.0.1.md). Dashboard import now merges archive CSV exports (v1.3.0 and v2 formats) as well as JSON backups, skipping invalid rows and never deleting existing records.
 

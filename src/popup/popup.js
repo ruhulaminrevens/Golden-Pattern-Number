@@ -21,7 +21,13 @@
     parent.append(l);
   }
   for (const [p, o] of Object.entries(E.operators)) chip($("prefixes"), p, p !== "011" && p !== "012", p + " · " + o);
-  for (const p of E.patterns) chip($("templates"), p, true, p);
+  for (const g of E.LIBRARY) {
+    const box = el("div", null, "tgroup"), head = el("div", null, "tgroup-head"), chips = el("div", null, "chips");
+    const setAll = v => { for (const c of chips.querySelectorAll("input")) c.checked = v; $("controls").dispatchEvent(new Event("change")); };
+    head.append(el("span", g.label), el("span", "", "count"), el("span", g.hint, "muted"), button("All", () => setAll(true), "btn-sm ghost"), button("None", () => setAll(false), "btn-sm ghost"));
+    for (const p of g.templates) chip(chips, p, g.id === "classic", p);
+    box.append(head, chips); $("templates").append(box);
+  }
   for (const [k, def] of Object.entries(SH.definitions)) {
     const a = U.link("", SH.portals[k], "");
     a.append(el("strong", def.name + " ↗"), el("small", def.prefixes.join(" · ")));
@@ -39,7 +45,7 @@
     if (!prefixes.length) throw new Error("Select at least one prefix.");
     const ps = [...selected("templates"), ...$("custom").value.split(/\n/).map(s => s.trim()).filter(Boolean)];
     ps.forEach(E.clean);
-    if (ps.length > 30) throw new Error("Use at most 30 templates.");
+    if (ps.length > S.MAX_TEMPLATES) throw new Error("Use at most " + S.MAX_TEMPLATES + " templates.");
     const contains = $("contains").value.trim();
     if (!/^\d*$/.test(contains)) throw new Error("Contains must be digits only.");
     return { prefixes, ps, contains, brand: $("brand").value };
@@ -50,9 +56,9 @@
     const c = safeConfig(), code = E.phoneword($("brand").value);
     $("brandCode").textContent = code ? "Keypad code " + code + (code.length < 3 ? " · needs 3+ letters to score" : "") : "";
     $("prefsSummary").textContent = "· " + c.prefixes.length + " series · " + c.ps.length + " templates · brand " + (code || "—");
-    let est = 0;
-    for (const p of c.ps) { try { const v = new Set(E.clean(p).match(/[A-D]/g) || []).size; let k = 1; for (let i = 0; i < v; i++) k *= 10 - i; est += k; } catch {} }
-    $("genEstimate").textContent = "Up to " + (est * c.prefixes.length).toLocaleString() + " candidates";
+    const est = E.estimate(c.prefixes, c.ps);
+    $("genEstimate").textContent = "Up to " + est.toLocaleString() + " candidates" + (est > S.MAX_CANDIDATES ? " — over the " + S.MAX_CANDIDATES.toLocaleString() + " limit" : "");
+    for (const box of $("templates").querySelectorAll(".tgroup")) box.querySelector(".count").textContent = box.querySelectorAll("input:checked").length + "/" + box.querySelectorAll("input").length;
   }
 
   /* ---------- rendering ---------- */
@@ -205,6 +211,8 @@
   $("generateBtn").onclick = () => guard(() => {
     const c = config();
     if (!c.ps.length) throw new Error("Select or add a template.");
+    const size = E.estimate(c.prefixes, c.ps);
+    if (size > S.MAX_CANDIDATES) throw new Error("Up to " + size.toLocaleString() + " candidates — over the " + S.MAX_CANDIDATES.toLocaleString() + " limit. Select fewer series or large templates (e.g. XX ABC ABC).");
     run(E.generate(c.prefixes, c.ps), c, "Generated · not stock");
   });
   $("prev").onclick = () => { page--; render(); };

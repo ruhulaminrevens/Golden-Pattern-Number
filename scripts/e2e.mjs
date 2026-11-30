@@ -63,6 +63,13 @@ try {
   await dash.click("#generate");
   await dash.waitForFunction(() => /theoretical candidates/.test(document.getElementById("generatedSummary").textContent), null, { timeout: 15000 });
   check(/39,060 theoretical/.test(await dash.$eval("#generatedSummary", e => e.textContent)), "Pattern Studio worker generated all active-series candidates");
+  // Template library: enable the 6-digit endings family for one series.
+  await dash.selectOption("#prefix", "013");
+  await dash.click("#patterns .tgroup:nth-child(2) legend button:has-text('All')");
+  check(/up to 439,300 candidates/.test(await dash.$eval("#estimate", e => e.textContent)), "template library estimate updates (" + await dash.$eval("#estimate", e => e.textContent) + ")");
+  await dash.click("#generate");
+  await dash.waitForFunction(() => /^4\d\d,\d{3} theoretical/.test(document.getElementById("generatedSummary").textContent), null, { timeout: 30000 });
+  check(true, "library generation: " + await dash.$eval("#generatedSummary", e => e.textContent));
   await dash.$eval("#targets", e => e.scrollIntoView());
   await dash.waitForTimeout(300);
   if (shots) await dash.screenshot({ path: join(shots, "dashboard-studio.png") });

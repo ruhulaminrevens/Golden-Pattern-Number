@@ -43,11 +43,11 @@
             <label>Contains digits <input id="contains" maxlength="11" placeholder="e.g. 622" inputmode="numeric" autocomplete="off"></label>
           </div>
           <div class="label">Templates <button id="allT" class="btn-sm ghost" type="button">All</button> <button id="noneT" class="btn-sm ghost" type="button">None</button></div>
-          <div id="templates" class="chips mono"></div>
+          <div id="templates" class="tgroups"></div>
           <label>Extra templates (one per line, 8 positions after prefix)
-            <textarea id="custom" rows="2" placeholder="AABB CCDD"></textarea>
+            <textarea id="custom" rows="2" placeholder="XX AB CD AB"></textarea>
           </label>
-          <p class="hint">Distinct letters = distinct digits; fixed digits may equal letters. Max 30 templates.</p>
+          <p class="hint">A–D: distinct letters = distinct digits · X: any digit · 0–9: fixed (may equal a letter). Max 100 templates.</p>
           <label class="inline"><input id="exact" type="checkbox" checked> Page/paste scans keep only template or brand matches</label>
         </div>
       </details>
